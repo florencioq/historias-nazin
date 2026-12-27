@@ -2,7 +2,7 @@
 
 [Edição ilustrada no GitHub Pages](https://florencioq.github.io/historias-nazin/)
 
-O acervo reúne os 29 capítulos do manuscrito, incluindo a introdução e os fragmentos de “O Ladrão” e “A Fome”. As ilustrações foram geradas com IA a partir das cenas descritas nos relatos. O retrato de capa é uma interpretação artística.
+O acervo reúne os 29 capítulos do manuscrito, incluindo a introdução e os fragmentos de “O Ladrão” e “A Fome”. As ilustrações foram geradas com IA a partir das cenas descritas nos relatos. O retrato da capa foi inspirado em uma fotografia de Nazim.
 
 ## Manutenção
 

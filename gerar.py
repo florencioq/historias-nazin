@@ -92,7 +92,7 @@ def read_book():
 def save_button(story):
     return f'<button class="save" data-id="{story["id"]}" aria-label="Salvar {escape(story["title"])}" aria-pressed="false">{icon("bookmark")}</button>'
 
-def frame(page, title, description, body, image='assets/capa.webp'):
+def frame(page, title, description, body, image='assets/capa.webp?v=2'):
     tab = {'home':'inicio','story':'historias','about':'sobre'}[page]
     def nav(key, label, url):
         current = ' aria-current="page"' if tab == key else ''
@@ -145,7 +145,7 @@ def cover():
 <filter id="paper" color-interpolation-filters="sRGB">
 <feComponentTransfer><feFuncR type="linear" slope="1.04"/><feFuncG type="linear" slope="1.145"/><feFuncB type="linear" slope="1.35"/></feComponentTransfer>
 </filter></svg>
-<img class="cover" width="1586" height="992" src="assets/capa.webp" fetchpriority="high" alt="Ilustração de Nazim com chapéu de palha, diante do sol, dos mandacarus e de uma casa no Cariri">'''
+<img class="cover" width="1585" height="992" src="assets/capa.webp?v=2" fetchpriority="high" alt="Nazim de barba branca e camisa xadrez, com o sol, os mandacarus e uma casa do Cariri ao fundo">'''
 
 def card(s):
     lazy = 'loading="lazy"' if int(s['id']) > 3 else ''
@@ -202,7 +202,7 @@ def about():
 <p>Da infância na roça à viagem de trem para Fortaleza, os relatos misturam lembranças de família, costumes do sertão e causos que Nazim ouviu dos mais velhos.</p>
 <h2>Esta edição</h2>
 <p>As 29 histórias seguem a ordem do manuscrito, incluindo a introdução. “O Ladrão” e “A Fome” estão incompletas no original.</p>
-<p>As ilustrações foram criadas com inteligência artificial a partir dos relatos, com inspiração na xilogravura de cordel. O retrato de Nazim na capa é uma interpretação artística.</p>
+<p>As ilustrações foram criadas com inteligência artificial a partir dos relatos, com inspiração na xilogravura de cordel. O retrato da capa foi inspirado em uma fotografia de Nazim.</p>
 <a class="cta" href="index.html#historias">Ver as histórias {icon("right")}</a></div></article>'''
     return frame('about', 'Sobre · '+BOOK, DESCRIPTION, body)
 
