@@ -94,7 +94,23 @@ footer .brand{font-size:1.32rem}
 .size{display:flex;align-items:center}
 .size:after{content:'';height:20px;width:1px;background:var(--line);margin-left:15px}
 .time{justify-content:center;margin:18px 0 32px}
-.scene,.reader .cover{border-radius:8px;height:auto;margin:0 auto 44px}
+.reader .cover{border-radius:8px;height:auto;margin:0 auto 44px}
+.recording{margin:0 0 32px}
+.player{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;background:var(--ink);border-radius:8px}
+.player iframe,.player .scene{display:block;width:100%;height:100%;position:absolute;inset:0;border:none;border-radius:inherit}
+.watch{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;
+  border:1px solid #ffffff60;border-radius:6px;background:var(--ink);color:var(--paper);
+  padding:13px 18px;font-weight:700;box-shadow:0 2px 10px #22180d45}
+.watch span{font-size:.88em;font-weight:550;padding-left:12px;margin-left:3px;border-left:1px solid #ffffff60}
+.watch .play{width:18px;height:18px}
+.watch:not(:disabled):hover{background:var(--red);color:white}
+.watch:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
+.recording figcaption,.recording a,.restore{display:flex;align-items:center;gap:5px}
+.recording figcaption{justify-content:space-between;flex-wrap:wrap;padding-top:4px;color:var(--soft);font-size:.9rem}
+.recording figcaption .ico{width:17px;height:17px}
+.recording a,.restore{min-height:40px}
+.recording a:last-child,.restore{color:var(--red);font-weight:680}
+.recording a:hover,.restore:hover{text-decoration:underline;text-underline-offset:3px}
 .reader .cover{max-width:650px;margin-top:38px}
 .prose{font:400 var(--reading-size,1.34rem)/1.78 var(--body);text-align:left;max-width:690px;margin:auto;overflow-wrap:anywhere}
 .prose p{margin-bottom:1.1em}
@@ -179,7 +195,9 @@ input:focus{outline:none}
   .reader .eyebrow{margin:26px 0 12px}
   .prose{font-size:var(--reading-size,1.18rem);line-height:1.68}
   .time{margin:14px 0 24px}
-  .scene{margin-bottom:26px}
+  .recording{margin-bottom:18px}
+  .recording figcaption{font-size:.8rem}
+  .watch{left:12px;bottom:12px;gap:7px;font-size:.88rem;padding:11px 13px}
   .more{font-size:1rem}
   dialog{padding:18px 14px}
   dialog h2{font-size:1.4rem}

@@ -8,6 +8,32 @@ const cards = document.querySelector(".cards");
 const prose = document.querySelector(".story .prose");
 const local = new Map();
 
+// O YouTube exige um referenciador HTTP. No arquivo local, use o link direto.
+const recording = document.querySelector(".recording");
+if (recording && ["http:", "https:"].includes(location.protocol)) {
+  const player = recording.querySelector(".player");
+  const watch = player.querySelector(".watch");
+  const scene = player.querySelector(".scene");
+  const channel = recording.querySelector(".channel");
+  const restore = recording.querySelector(".restore");
+  watch.hidden = false;
+
+  watch.addEventListener("click", () => {
+    const frame = player.querySelector("template").content.querySelector("iframe").cloneNode();
+    scene.hidden = watch.hidden = channel.hidden = true;
+    restore.hidden = false;
+    player.append(frame);
+    frame.focus({preventScroll: true});
+  });
+
+  restore.addEventListener("click", () => {
+    player.querySelector("iframe").remove();
+    restore.hidden = true;
+    scene.hidden = watch.hidden = channel.hidden = false;
+    watch.focus({preventScroll: true});
+  });
+}
+
 function getPreference(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem("nazim." + key)) ?? fallback;

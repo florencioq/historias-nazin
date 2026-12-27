@@ -44,7 +44,42 @@ ART = [
     'Locomotiva a vapor chega à estação',
 ]
 
+# Número do capítulo → identificador do vídeo e duração no canal @Nazim-BR.
+VIDEOS = {
+    1: ('Vr1TTLW2KbE', '2:10'),
+    2: ('667CtWt_sic', '6:11'),
+    3: ('npTqhVp05eQ', '9:43'),
+    4: ('GYFGZicbXRo', '10:46'),
+    5: ('PGLmuf89pKI', '9:24'),
+    6: ('hnDamb5a3uU', '8:08'),
+    7: ('klA2KC1Z4sI', '25:19'),
+    8: ('7y5ilRX8gnY', '2:00'),
+    9: ('LZqBFeLrfqU', '4:16'),
+    10: ('aULFtwUKfNY', '6:43'),
+    11: ('N1N1JdSYb94', '4:50'),
+    12: ('z5xY0or2KM8', '14:32'),
+    13: ('rD9dem1Khhs', '5:22'),
+    14: ('kda5E0hCXeQ', '5:21'),
+    15: ('jbSVR0VcK_o', '7:20'),
+    16: ('xZIbsO78T40', '14:11'),
+    17: ('SjINKaDboeE', '9:18'),
+    18: ('pBjsuj3nqi0', '4:46'),
+    19: ('_YS8nriu1oY', '10:04'),  # Roxinho no rio
+    20: ('X5T2BrpK76g', '5:26'),   # A coivara no Brejão
+    21: ('x_t74iIUmNs', '7:19'),
+    22: ('CZWPfY6FamQ', '7:54'),
+    23: ('64M8AiCzDcg', '4:12'),
+    24: ('vdnnex4et5g', '1:21'),
+    25: ('OTqc0ir0VoE', '3:13'),
+    26: ('gQV2fSw3CFI', '8:02'),
+    27: ('aUEP2zX2hzk', '8:15'),
+    28: ('LRMc9Y1pP-Y', '7:05'),
+    29: ('xYwRSR_xsPs', '2:35'),
+}
+
 ICONS = {
+    'play': '<path fill="currentColor" d="M6 4v16l13-8z"/>',
+    'external': '<path d="M6 18 18 6M7 6h11v11"/>',
     'search': '<circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>',
     'bookmark': '<path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21z"/>',
     'right': '<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -86,7 +121,8 @@ def read_book():
                             image=f'assets/{n:02}.webp', thumb=f'assets/mini/{n:02}.webp', alt=ART[n-1],
                             url=f'{n:02}-{slug(title)}.html',
                             minutes=math.ceil(len(text.split())/200)))
-    assert len(stories) == len(ART)
+    assert len(stories) == len(ART) == len(VIDEOS)
+    assert len({video for video, _ in VIDEOS.values()}) == len(stories)
     return stories
 
 def save_button(story):
@@ -112,8 +148,8 @@ def frame(page, title, description, body, image='assets/capa.webp?v=3'):
 <meta name="theme-color" content="#fbf5e7">
 <link rel="icon" href="assets/simbolo.svg">
 <link rel="preload" href="fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<script defer src="leitura.js"></script>
+<link rel="stylesheet" href="estilo.css?v=2">
+<script defer src="leitura.js?v=2"></script>
 </head>
 <body class="{page}" id="topo">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -171,6 +207,28 @@ def homepage(stories):
 </div></div><div class="cards">{items}</div></section>'''
     return frame('home', BOOK, DESCRIPTION, body)
 
+def recording(s):
+    video, duration = VIDEOS[int(s['id'])]
+    assert re.fullmatch(r'[A-Za-z0-9_-]{11}', video)
+    assert re.fullmatch(r'\d+:[0-5]\d', duration)
+    return f'''<figure class="recording">
+<div class="player">
+<img class="scene" src="{s['image']}" alt="{s['alt']}">
+<button class="watch" hidden>{icon('play')} Assistir ao vídeo <span>{duration}</span></button>
+<template>
+<iframe src="https://www.youtube-nocookie.com/embed/{video}?autoplay=1&amp;playsinline=1"
+ title="{escape(s['title'])} — Histórias do Nazim"
+ allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</template>
+</div>
+<figcaption>
+<a class="channel" href="https://www.youtube.com/@Nazim-BR/videos" target="_blank" rel="noopener">Histórias do Nazim</a>
+<button class="restore" hidden>{icon("left")} Ver ilustração</button>
+<a href="https://www.youtube.com/watch?v={video}" target="_blank" rel="noopener">Abrir no YouTube {icon("external")}</a>
+</figcaption>
+</figure>'''
+
 def chapter(stories, idx):
     s = stories[idx]
     paragraphs = '\n'.join(paragraph(b) for b in re.split(r'\n\s*\n', s['text']))
@@ -187,7 +245,7 @@ def chapter(stories, idx):
 <p class="eyebrow">História {s['id']} de {len(stories)}</p>
 <h1>{escape(s['title'])}</h1>
 <div class="time">{icon('clock')} {s['minutes']} min de leitura</div>
-<img class="scene" src="{s['image']}" alt="{s['alt']}">
+{recording(s)}
 <div class="prose">{paragraphs}</div>
 <nav class="more" aria-label="Outras histórias">{link(-1,'Anterior','left')}{link(1,'Próxima','right')}</nav>
 </article>'''
