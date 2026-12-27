@@ -92,7 +92,7 @@ def read_book():
 def save_button(story):
     return f'<button class="save" data-id="{story["id"]}" aria-label="Salvar {escape(story["title"])}" aria-pressed="false">{icon("bookmark")}</button>'
 
-def frame(page, title, description, body, image='assets/capa.webp?v=2'):
+def frame(page, title, description, body, image='assets/capa.webp?v=3'):
     tab = {'home':'inicio','story':'historias','about':'sobre'}[page]
     def nav(key, label, url):
         current = ' aria-current="page"' if tab == key else ''
@@ -145,7 +145,7 @@ def cover():
 <filter id="paper" color-interpolation-filters="sRGB">
 <feComponentTransfer><feFuncR type="linear" slope="1.04"/><feFuncG type="linear" slope="1.145"/><feFuncB type="linear" slope="1.35"/></feComponentTransfer>
 </filter></svg>
-<img class="cover" width="1585" height="992" src="assets/capa.webp?v=2" fetchpriority="high" alt="Nazim de barba branca e camisa xadrez, com o sol, os mandacarus e uma casa do Cariri ao fundo">'''
+<img class="cover" width="1586" height="992" src="assets/capa.webp?v=3" fetchpriority="high" alt="Nazim sorrindo, de barba branca e camisa xadrez, com o sol, os mandacarus e uma casa do Cariri ao fundo">'''
 
 def card(s):
     lazy = 'loading="lazy"' if int(s['id']) > 3 else ''
